@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Satay Raya - Tempahan Aidilfitri</title>
+<style>
+body{font-family:Arial,sans-serif;max-width:600px;margin:0 auto;padding:15px;background:#fff8e1}
+h1{text-align:center;color:#5d4037}
+.subtitle{text-align:center;color:#795548;margin-top:-10px}
+.card{background:white;border-radius:12px;padding:15px;margin-bottom:12px;box-shadow:0 2px 5px rgba(0,0,0,0.1)}
+.card h3{margin:0 0 5px 0}
+.harga{color:#e65100;font-weight:bold;font-size:18px}
+input[type=number],input[type=text],input[type=date],select{width:100%;padding:10px;margin:8px 0;box-sizing:border-box;border:1px solid #ccc;border-radius:8px;font-size:16px}
+label{font-weight:bold;font-size:14px}
+.jumlah-box{background:#4e342e;color:white;padding:15px;border-radius:12px;text-align:center}
+.jumlah-box h2{margin:0}
+.btn-wa{background:#25D366;color:white;border:none;width:100%;padding:15px;font-size:18px;font-weight:bold;border-radius:10px;margin-top:12px}
+small{color:#666}
+</style>
+</head>
+<body>
+
+<h1>🥩 Satay Raya</h1>
+<p class="subtitle">Tempahan Aidilfitri 2027<br>Sehari Sebelum Raya Hingga Raya Ke-30</p>
+
+<div class="card">
+<h3>🍗 Satay Ayam</h3>
+<p class="harga">RM1.30 / cucuk</p>
+<label>Berapa cucuk?</label>
+<input type="number" id="ayam" value="0" min="0" oninput="kira()">
+</div>
+
+<div class="card">
+<h3>🥩 Satay Daging</h3>
+<p class="harga">RM1.50 / cucuk</p>
+<label>Berapa cucuk?</label>
+<input type="number" id="daging" value="0" min="0" oninput="kira()">
+</div>
+
+<div class="card">
+<h3>🍚 Nasi Impit</h3>
+<p class="harga">Bermula RM2.00 - Taip berapa RM yang anda mahu</p>
+<label>Berapa RM Nasi Impit?</label>
+<input type="number" id="nasi" value="0" min="0" placeholder="Contoh: 10 untuk RM10" oninput="kira()">
+<small>Contoh: Taip 10 = RM10 Nasi Impit, Taip 20 = RM20</small>
+</div>
+
+<div class="card">
+<label>📅 Tarikh Ambil</label>
+<input type="date" id="tarikh" min="2027-03-09" max="2027-04-08">
+<small>Dari 9 Mac 2027 (Sehari sebelum Raya) hingga 8 April 2027 (Raya Ke-30). Tertakluk pada pengumuman anak bulan.</small>
+<br><br>
+<label>👤 Nama Pelanggan</label>
+<input type="text" id="nama" placeholder="Nama penuh">
+<label>🚗 Cara Ambil</label>
+<select id="cara">
+<option value="Ambil Sendiri di Rawang">Ambil Sendiri di Rawang</option>
+<option value="Delivery - Rawang">Delivery - Rawang (Caj ikut kawasan)</option>
+</select>
+<label>📍 Alamat / Nota (Jika Delivery)</label>
+<input type="text" id="alamat" placeholder="Alamat penuh jika delivery">
+</div>
+
+<div class="jumlah-box">
+<p style="margin:0">Ringkasan Order</p>
+<p id="ringkasan" style="font-size:14px;white-space:pre-line">Belum ada order</p>
+<h2 id="jumlah">Jumlah: RM0.00</h2>
+</div>
+
+<button class="btn-wa" onclick="hantar()">Hantar Tempahan Ke WhatsApp</button>
+<p style="text-align:center"><small>Tempahan hanya sah selepas deposit / pengesahan WhatsApp</small></p>
+
+<script>
+function kira(){
+  let ayam = parseInt(document.getElementById('ayam').value) || 0;
+  let daging = parseInt(document.getElementById('daging').value) || 0;
+  let nasi = parseFloat(document.getElementById('nasi').value) || 0;
+  let totalAyam = ayam * 1.30;
+  let totalDaging = daging * 1.50;
+  let total = totalAyam + totalDaging + nasi;
+  let teks = "";
+  if(ayam>0) teks += "Satay Ayam: " + ayam + " cucuk x RM1.30 = RM" + totalAyam.toFixed(2) + "\n";
+  if(daging>0) teks += "Satay Daging: " + daging + " cucuk x RM1.50 = RM" + totalDaging.toFixed(2) + "\n";
+  if(nasi>0) teks += "Nasi Impit: RM" + nasi.toFixed(2) + "\n";
+  if(teks=="") teks = "Belum ada order";
+  document.getElementById('ringkasan').innerText = teks;
+  document.getElementById('jumlah').innerText = "Jumlah: RM" + total.toFixed(2);
+  return {ayam,daging,nasi,total,totalAyam,totalDaging};
+}
+function hantar(){
+  let data = kira();
+  let nama = document.getElementById('nama').value;
+  let tarikh = document.getElementById('tarikh').value;
+  let cara = document.getElementById('cara').value;
+  let alamat = document.getElementById('alamat').value;
+  if(!nama){ alert("Sila isi nama dulu"); return; }
+  if(!tarikh){ alert("Sila pilih tarikh ambil dulu"); return; }
+  if(data.total==0){ alert("Sila isi berapa cucuk satay / nasi impit dulu"); return; }
+  let mesej = "Assalamualaikum Satay Raya! TEMPAHAN BARU%0A%0A";
+  mesej += "Nama: " + nama + "%0A";
+  mesej += "Tarikh Ambil: " + tarikh + "%0A";
+  mesej += "Cara: " + cara + "%0A";
+  if(alamat) mesej += "Alamat: " + alamat + "%0A";
+  mesej += "%0AOrder:%0A";
+  if(data.ayam>0) mesej += "Satay Ayam: " + data.ayam + " cucuk = RM" + data.totalAyam.toFixed(2) + "%0A";
+  if(data.daging>0) mesej += "Satay Daging: " + data.daging + " cucuk = RM" + data.totalDaging.toFixed(2) + "%0A";
+  if(data.nasi>0) mesej += "Nasi Impit: RM" + data.nasi.toFixed(2) + "%0A";
+  mesej += "%0AJumlah: RM" + data.total.toFixed(2);
+  let nombor = "60179357841";
+  window.open("https://wa.me/" + nombor + "?text=" + mesej, "_blank");
+}
+kira();
+</script>
+</body>
+</html>
