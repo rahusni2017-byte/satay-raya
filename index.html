@@ -6,12 +6,15 @@
 <title>Satay Raya - Tempahan Aidilfitri</title>
 <style>
 body{font-family:Arial,sans-serif;max-width:600px;margin:0 auto;padding:15px;background:#fff8e1}
-h1{text-align:center;color:#5d4037}
-.subtitle{text-align:center;color:#795548;margin-top:-10px}
+h1{text-align:center;color:#5d4037;margin-bottom:5px}
+.subtitle{text-align:center;color:#795548;margin-top:0}
+.hero{width:100%;border-radius:12px;overflow:hidden;margin-bottom:12px}
+.hero img{width:100%;height:220px;object-fit:cover;display:block}
 .card{background:white;border-radius:12px;padding:15px;margin-bottom:12px;box-shadow:0 2px 5px rgba(0,0,0,0.1)}
+.card img{width:100%;height:160px;object-fit:cover;border-radius:10px;margin-bottom:8px}
 .card h3{margin:0 0 5px 0}
 .harga{color:#e65100;font-weight:bold;font-size:18px}
-input[type=number],input[type=text],input[type=date],select{width:100%;padding:10px;margin:8px 0;box-sizing:border-box;border:1px solid #ccc;border-radius:8px;font-size:16px}
+input[type=number],input[type=text],select{width:100%;padding:12px;margin:8px 0;box-sizing:border-box;border:1px solid #ccc;border-radius:8px;font-size:16px}
 label{font-weight:bold;font-size:14px}
 .jumlah-box{background:#4e342e;color:white;padding:15px;border-radius:12px;text-align:center}
 .jumlah-box h2{margin:0}
@@ -22,9 +25,14 @@ small{color:#666}
 <body>
 
 <h1>🥩 Satay Raya</h1>
-<p class="subtitle">Tempahan Aidilfitri 2027<br>Sehari Sebelum Raya Hingga Raya Ke-30</p>
+<p class="subtitle">Tempahan Aidilfitri 2027<br>Sehari Sebelum Raya Hingga 30 Syawal</p>
+
+<div class="hero">
+<img src="https://images.unsplash.com/photo-1555939594-58d7cb561ad1?w=800&q=80" alt="Satay">
+</div>
 
 <div class="card">
+<img src="https://images.unsplash.com/photo-1603360946369-dc9bb6258143?w=800&q=80" alt="Satay Ayam Daging">
 <h3>🍗 Satay Ayam</h3>
 <p class="harga">RM1.30 / cucuk</p>
 <label>Berapa cucuk?</label>
@@ -39,6 +47,7 @@ small{color:#666}
 </div>
 
 <div class="card">
+<img src="https://images.unsplash.com/photo-1512058564366-18510be2db19?w=800&q=80" alt="Nasi Impit">
 <h3>🍚 Nasi Impit</h3>
 <p class="harga">Bermula RM2.00 - Taip berapa RM yang anda mahu</p>
 <label>Berapa RM Nasi Impit?</label>
@@ -48,15 +57,48 @@ small{color:#666}
 
 <div class="card">
 <label>📅 Tarikh Ambil</label>
-<input type="date" id="tarikh" min="2027-03-09" max="2027-04-08">
-<small>Dari 9 Mac 2027 (Sehari sebelum Raya) hingga 8 April 2027 (Raya Ke-30). Tertakluk pada pengumuman anak bulan.</small>
+<select id="tarikh" onchange="kira()">
+<option value="">-- Pilih Tarikh Ambil --</option>
+<option value="Sehari Sebelum Hari Raya">Sehari Sebelum Hari Raya</option>
+<option value="1 Syawal">1 Syawal - Raya Pertama</option>
+<option value="2 Syawal">2 Syawal - Raya Kedua</option>
+<option value="3 Syawal">3 Syawal</option>
+<option value="4 Syawal">4 Syawal</option>
+<option value="5 Syawal">5 Syawal</option>
+<option value="6 Syawal">6 Syawal</option>
+<option value="7 Syawal">7 Syawal</option>
+<option value="8 Syawal">8 Syawal</option>
+<option value="9 Syawal">9 Syawal</option>
+<option value="10 Syawal">10 Syawal</option>
+<option value="11 Syawal">11 Syawal</option>
+<option value="12 Syawal">12 Syawal</option>
+<option value="13 Syawal">13 Syawal</option>
+<option value="14 Syawal">14 Syawal</option>
+<option value="15 Syawal">15 Syawal</option>
+<option value="16 Syawal">16 Syawal</option>
+<option value="17 Syawal">17 Syawal</option>
+<option value="18 Syawal">18 Syawal</option>
+<option value="19 Syawal">19 Syawal</option>
+<option value="20 Syawal">20 Syawal</option>
+<option value="21 Syawal">21 Syawal</option>
+<option value="22 Syawal">22 Syawal</option>
+<option value="23 Syawal">23 Syawal</option>
+<option value="24 Syawal">24 Syawal</option>
+<option value="25 Syawal">25 Syawal</option>
+<option value="26 Syawal">26 Syawal</option>
+<option value="27 Syawal">27 Syawal</option>
+<option value="28 Syawal">28 Syawal</option>
+<option value="29 Syawal">29 Syawal</option>
+<option value="30 Syawal">30 Syawal</option>
+</select>
+<small>Tarikh sebenar Hari Raya tertakluk pada pengumuman anak bulan.</small>
 <br><br>
 <label>👤 Nama Pelanggan</label>
 <input type="text" id="nama" placeholder="Nama penuh">
 <label>🚗 Cara Ambil</label>
 <select id="cara">
-<option value="Ambil Sendiri di Rawang">Ambil Sendiri di Rawang</option>
-<option value="Delivery - Rawang">Delivery - Rawang (Caj ikut kawasan)</option>
+<option value="Ambil Sendiri">Ambil Sendiri</option>
+<option value="Delivery">Delivery</option>
 </select>
 <label>📍 Alamat / Nota (Jika Delivery)</label>
 <input type="text" id="alamat" placeholder="Alamat penuh jika delivery">
